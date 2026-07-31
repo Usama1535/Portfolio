@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-ghost font-body antialiased;
+  }
+  ::selection {
+    @apply bg-signal/30 text-ghost;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-2 rounded-full;
+    border: 2px solid #050705;
+  }
+}
+
+@layer components {
+  /* Panel: glassy dark surface with a soft neon-green glow on hover */
+  .panel {
+    @apply relative bg-surface/70 backdrop-blur-xl border border-line rounded-2xl shadow-glow-sm transition-shadow;
+  }
+  .panel:hover {
+    @apply shadow-glow;
+  }
+
+  /* Corner brackets — HUD-style framing used on signature elements */
+  .bracket {
+    @apply relative;
+  }
+  .bracket::before,
+  .bracket::after {
+    content: "";
+    @apply absolute w-3 h-3 border-signal pointer-events-none;
+  }
+  .bracket::before {
+    @apply top-0 left-0 border-t-2 border-l-2;
+  }
+  .bracket::after {
+    @apply bottom-0 right-0 border-b-2 border-r-2;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-signal;
+    text-shadow: 0 0 12px rgba(57, 255, 110, 0.5);
+  }
+
+  .status-dot {
+    @apply inline-block w-1.5 h-1.5 rounded-full bg-signal;
+    box-shadow: 0 0 0 3px rgba(57, 255, 110, 0.18), 0 0 10px rgba(57, 255, 110, 0.6);
+  }
+
+  .section {
+    @apply relative mx-auto w-full max-w-6xl px-6 py-24 md:py-32;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3 font-mono text-sm font-semibold text-ink shadow-glow-btn transition-transform hover:scale-[1.03] active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-mono text-sm text-ghost transition-colors hover:border-signal hover:text-signal hover:shadow-glow-sm;
+  }
+
+  /* Bold, glowing display headings — matches the neon-AI reference aesthetic */
+  .display-glow {
+    text-shadow: 0 0 30px rgba(57, 255, 110, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
